@@ -30,18 +30,37 @@
   chat: '<path d="M4 5h16v11H8l-4 4z"/>',
   arrow: '<path d="m6 9 6 6 6-6"/>',
   menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  pie: '<circle cx="12" cy="12" r="9"/><path d="M12 3v9h9"/>',
   star: '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>'
  };
  const icon = (name, cls = '') => `<svg class="ico ${cls}" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ICONS.book}</svg>`;
 
  // ---------- header / footer ----------
- const NAV = () => [
-  ...S.stations.map(s => ({ name: s.name, path: `/stations/${s.id}`, sub: s.tools.filter(t => t.status !== 'planned').map(t => [t.path, t.title]), match: [`/stations/${s.id}`, ...s.tools.map(t => t.path.split('?')[0])] })),
-  { name: 'שותפים והטבות', path: '/partners', sub: [...S.partners.map(p => [`/partners/${p.id}`, p.name]), ['/benefits', 'כל ההטבות']], match: ['/partners', '/benefits'] }
- ];
+ const isActive = (path, base) => { const b = base.split('?')[0]; return path === b || path.startsWith(b + '/'); };
  function header(path) {
-  const nav = NAV();
-  return `<div class="container header-inner"><a class="brand" href="#/" aria-label="למשתחרר לימודים, עמוד הבית"><img src="assets/logo.svg" alt="למשתחרר" width="150" height="41"><span class="brand-label">לימודים</span></a><nav class="site-nav" aria-label="ניווט ראשי"><button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">${icon('menu')}<span>תפריט</span></button><ul id="main-nav" class="main-nav">${nav.map((n, i) => `<li class="nav-item"><a class="nav-link ${n.match.some(m => path === m || path.startsWith(m + '/')) ? 'active' : ''}" href="#${e(n.path)}">${e(n.name)}</a><button class="arrow" aria-label="תתי עמודים: ${e(n.name)}" aria-expanded="false" aria-controls="sub-${i}">${icon('arrow')}</button><ul class="submenu" id="sub-${i}" hidden>${n.sub.map(([p, t]) => `<li>${A.link(p, t)}</li>`).join('')}</ul></li>`).join('')}</ul></nav><div class="header-actions">${A.link('/my', 'האזור שלי', 'header-my', 'aria-label="האזור שלי: מה ששמרתם במכשיר"').replace('>האזור שלי<', `>${icon('user')}<span>האזור שלי</span><`)}${A.link('/tools/study-direction', 'בואו נמצא כיוון', 'btn primary small header-cta')}</div></div>`;
+  const M = S.menu, [fPath, fLabel] = S.menuFooter;
+  const items = M.map((n, i) => `<li class="nav-item" data-col="${i}"><a class="nav-link ${isActive(path, n.path) || n.items.some(([p]) => p.split('?')[0] === path) ? 'active' : ''}" href="#${e(n.path)}">${e(n.name)}</a><button class="arrow" aria-label="תתי עמודים: ${e(n.name)}" aria-expanded="false" aria-controls="sub-${i}">${icon('arrow')}</button><ul class="submenu" id="sub-${i}" hidden>${n.items.map(([p, t]) => `<li>${A.link(p, t)}</li>`).join('')}</ul></li>`).join('');
+  const mega = `<div class="mega" id="mega" hidden><div class="mega__cols">${M.map((n, i) => `<ul class="mega__col" data-col="${i}" aria-label="${e(n.name)}">${n.items.map(([p, t]) => `<li>${A.link(p, t)}</li>`).join('')}</ul>`).join('')}</div>${A.link(fPath, fLabel, 'mega__footer')}</div>`;
+  return `<div class="container header-inner"><a class="brand" href="#/" aria-label="למשתחרר לימודים, עמוד הבית"><img src="assets/logo.svg" alt="למשתחרר" width="150" height="41"><span class="brand-label">לימודים</span></a><nav class="site-nav" aria-label="ניווט ראשי"><button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">${icon('menu')}<span>תפריט</span></button><ul id="main-nav" class="main-nav">${items}<li class="nav-item nav-item--footer">${A.link(fPath, fLabel, 'nav-link')}</li></ul>${mega}</nav><div class="header-actions">${A.link('/my', 'האזור שלי', 'header-my', 'aria-label="האזור שלי: מה ששמרתם במכשיר"').replace('>האזור שלי<', `>${icon('user')}<span>האזור שלי</span><`)}${A.link('/tools/study-direction', 'בואו נמצא כיוון', 'btn primary small header-cta')}</div></div>`;
+ }
+ // Desktop mega menu: opens on hover or keyboard focus over the tabs, closes on leave, Escape or navigation.
+ function megaMenu() {
+  const desk = matchMedia('(min-width:1280px)');
+  let timer;
+  const hdr = document.getElementById('header');
+  const get = () => ({ nav: hdr.querySelector('.site-nav'), mega: document.getElementById('mega') });
+  const setCol = col => hdr.querySelectorAll('[data-col]').forEach(el => el.classList.toggle('is-hot', col != null && el.dataset.col === String(col)));
+  const open = col => { const { mega } = get(); if (!mega || !desk.matches) return; clearTimeout(timer); mega.hidden = false; hdr.classList.add('mega-open'); setCol(col); };
+  const close = () => { const { mega } = get(); if (!mega) return; mega.hidden = true; hdr.classList.remove('mega-open'); setCol(null); };
+  const later = () => { clearTimeout(timer); timer = setTimeout(close, 160); };
+  hdr.addEventListener('mouseover', ev => { const t = ev.target; if (!t.closest) return; const item = t.closest('.nav-item[data-col], .mega__col'); if (item || t.closest('.mega')) open(item ? item.dataset.col : null); else if (!t.closest('.site-nav')) later(); });
+  hdr.addEventListener('mouseleave', later);
+  hdr.addEventListener('focusin', ev => { const t = ev.target; if (!t.closest) return; const item = t.closest('.nav-item[data-col], .mega__col'); if (item || t.closest('.mega')) open(item ? item.dataset.col : null); else close(); });
+  hdr.addEventListener('click', ev => { if (ev.target.closest && ev.target.closest('.mega a, .nav-link')) close(); });
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && hdr.classList.contains('mega-open')) { const hot = hdr.querySelector('.nav-item.is-hot .nav-link'); close(); if (hot) hot.focus(); } });
+  document.addEventListener('focusin', ev => { if (!hdr.contains(ev.target)) close(); });
+  window.addEventListener('hashchange', close);
+  desk.addEventListener('change', close);
  }
  function footer() {
   const live = S.stations.flatMap(s => s.tools).filter(t => t.status !== 'planned');
@@ -51,12 +70,16 @@
  // ---------- shared pieces ----------
  const statusTag = s => `<span class="status-tag st-${s}">${STATUS[s]}</span>`;
  function toolCard(t) {
-  return `<a class="tool-card ${t.status === 'planned' ? 'is-planned' : ''}" href="#${e(t.path)}">${statusTag(t.status)}<h3>${e(t.title)}</h3><p>${e(t.desc)}</p><span class="go">${t.status === 'planned' ? 'לאפיון ←' : 'לכלי ←'}</span></a>`;
+  return `<a class="tool-card ${t.status === 'planned' ? 'is-planned' : ''}" href="#${e(t.path)}">${t.status === 'planned' ? '<span class="status-tag st-planned">בקרוב</span>' : ''}<h3>${e(t.title)}</h3><p>${e(t.desc)}</p><span class="go">${t.status === 'planned' ? 'לאפיון ←' : 'לכלי ←'}</span></a>`;
  }
  const initials = name => name.replace(/[^א-תA-Za-z ]/g, '').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('');
  function offerCard(p, compact = false) {
   const g = groupOf(p.group);
   return `<article class="offer-card ${p.slot ? 'is-slot' : ''}"><header><span class="logo-ph" aria-hidden="true">${p.slot ? '+' : e(initials(p.name))}</span><div><h3>${e(p.name)}</h3><span class="tag">${e(g ? g.label : '')}</span></div></header><p>${e(p.about)}</p><div class="offer-slot">${p.offer ? `<strong>${e(p.offer)}</strong>` : '<span>ההטבה למשתחררים תופיע כאן אחרי סיכום עם השותף</span>'}</div><span class="demo-flag">${p.slot ? 'מקום שמור לשותף' : 'תוכן לדוגמה · ממתין להסכם'}</span><div class="offer-actions">${A.link(`/partners/${p.id}`, compact ? 'לפרטים' : 'לעמוד השותף', 'btn small')}${p.url ? `<a class="text-link small" href="${e(p.url)}" target="_blank" rel="noopener noreferrer sponsored nofollow" data-partner="${e(p.id)}" data-kind="partner">לאתר הרשמי ↗</a>` : ''}</div></article>`;
+ }
+ const photo = (file, cls = '', eager = false) => { const m = S.photos[file] || {}; return `<img class="${cls}" src="assets/${e(file)}" alt="${e(m.alt || '')}" ${eager ? '' : 'loading="lazy"'} decoding="async">`; };
+ function guideCards(items) {
+  return `<div class="post-grid">${items.map(([id, file, lead]) => { const g = S.guides[id]; return g ? `<a class="post-card" href="${e(g.url)}" target="_blank" rel="noopener noreferrer"><span class="post-card__img">${photo(file)}</span><span class="post-card__body"><strong>${e(g.title)}</strong><span>${e(lead)}</span><span class="post-card__more">קראו עוד באתר למשתחרר ↗</span></span></a>` : ''; }).join('')}</div>`;
  }
  function guideLinks(ids) {
   return `<div class="guide-links">${ids.map(id => S.guides[id]).filter(Boolean).map(g => `<a class="guide-link" href="${e(g.url)}" target="_blank" rel="noopener noreferrer">${icon('book')}<span>${e(g.title)}</span><span aria-hidden="true">↗</span></a>`).join('')}</div>`;
@@ -83,15 +106,23 @@
  function homePage() {
   A.setMeta('לימודים למשתחררים: מוצאים כיוון, בודקים קבלה ומסדרים מימון | למשתחרר', 'שאלון כיוון, תנאי קבלה מ־6 אוניברסיטאות, מלגות, פיקדון וציוד. כל מה שמשתחרר צריך כדי להתחיל ללמוד, במקום אחד.');
   const st = stats(), days = upcomingOpenDays();
-  const ticker = [[st[0][0], 'תוכניות לימוד'], [st[2][0], 'אוניברסיטאות'], [st[1][0], 'תארים לחיפוש'], ['5', 'שאלות לכיוון'], [st[3][0], 'מלגות לבדיקה'], ['0 ₪', 'בלי הרשמה']];
-  const section = (title, sub, body, more = '') => `<section class="section"><div class="container"><h2 class="section-title">${title}</h2>${sub ? `<p class="section-sub">${sub}</p>` : ''}${body}${more ? `<div class="section-more">${more}</div>` : ''}</div></section>`;
-  main().innerHTML = `<section class="hero"><div class="hero__canvas home-canvas">${A.link('/money/coverage', 'חדש: כמה מהתואר מכוסה?', 'hero-ribbon')}<div class="container hero__inner"><div class="hero__text"><span class="hero__badge">חטיבת הלימודים של למשתחרר</span><h1 class="hero__title">רוצה להתחיל ללמוד,<span class="hero__title-line">אבל אין לך כיוון?</span></h1><p class="hero__sub">חמש שאלות קצרות, ותדעו אילו תחומים מתאימים לכם, מה צריך כדי להתקבל וכמה מהתואר כבר מכוסה.</p><div class="hero__actions">${A.link('/tools/study-direction', 'בואו נמצא כיוון', 'btn primary big')}${A.link('/tools/admissions', 'לתנאי הקבלה', 'btn outline big')}</div><div class="segments" role="group" aria-label="קיצור למלגות לפי מי שאתם"><span>מלגות בשבילי:</span>${S.segments.map(s => A.link(`/scholarships/finder?attr=${s.id}`, s.label, 'chip-link', `data-segment="${s.id}"`)).join('')}</div></div><div class="hero-side">${A.link('/scholarships/finder', '', 'entry-card', 'aria-label="מציאת מלגה"').replace('></a>', `>${icon('coins')}<strong>מציאת מלגה</strong><span>מסננים לפי שלב, אזור ומוסד, ומכינים מסמכים להגשה.</span><span class="entry-go">למאתר המלגות ←</span></a>`)}${A.link('/equipment/start-list', '', 'entry-card', 'aria-label="ציוד לתחילת הלימודים"').replace('></a>', `>${icon('backpack')}<strong>ציוד לתחילת הלימודים</strong><span>מה צריך עכשיו, מה לחכות להנחיות החוג ומה לפי העדפה.</span><span class="entry-go">לצ׳קליסט הציוד ←</span></a>`)}</div></div></div></section><div class="departures" aria-hidden="true"><div class="departures__track">${[...ticker, ...ticker].map(([n, l]) => `<span class="departures__item"><b>${e(n)}</b>${e(l)}<i>✦</i></span>`).join('')}</div></div>`
-   + section('הדרך שלכם ללימודים מתחילה כאן', 'חמש תחנות. אפשר להתחיל מכל אחת, וכל כלי שומר את ההתקדמות שלכם במכשיר.', `<ol class="journey">${S.stations.map(s => `<li><a class="station-tile" href="#/stations/${s.id}"><span class="st-num">${s.num}</span>${icon(s.icon, 'tile-ico')}<strong>${e(s.name)}</strong><span class="tile-lead">${e(s.lead)}</span></a></li>`).join('')}</ol>`)
-   + section('הכלים שעובדים כבר עכשיו', 'בחינם, בלי הרשמה, ועם מקור לכל נתון.', `<div class="tool-grid">${S.stations.flatMap(s => s.tools).filter(t => t.status !== 'planned').map(toolCard).join('')}</div>`, A.link('/dev', 'מה עוד בדרך?', 'btn outline'))
-   + `<section class="ink-band"><div class="container"><h2 class="section-title on-ink">המספרים שמאחורי הכלים</h2><ul class="stats" aria-label="המספרים שמאחורי הכלים">${st.map(([n, l]) => `<li><strong>${n}</strong><span>${e(l)}</span></li>`).join('')}</ul><p class="section-sub on-ink">כל נתון נלקח מאתר רשמי, עם קישור ותאריך בדיקה.</p></div></section>`
-   + section('סוגרים את ההכנות, בהטבות למשתחררים', 'הכנה לפסיכומטרי, חיסכון של המענק והפיקדון, ולימוד שפות.', `<div class="offer-grid">${S.partners.filter(p => !p.slot).map(p => offerCard(p, true)).join('')}</div>`, A.link('/partners', 'לכל השותפים', 'btn outline'))
-   + (days.length ? section('ימים פתוחים בקרוב', 'מכירים את הקמפוס לפני שנרשמים. מוסיפים ליומן בלחיצה.', `<ul class="openday-list">${days.slice(0, 3).map(openDayRow).join('')}</ul>`, A.link('/open-days', 'לכל הימים הפתוחים', 'btn outline')) : '')
-   + section('המדריכים שלנו', 'לקרוא לפני שמחליטים, באתר למשתחרר.', guideLinks(['choose', 'popular50', 'psychometric', 'scholarships', 'mechina', 'investing']))
+  const tiles = [
+   ['/tools/study-direction', 'compass', 'מה מתאים לי ללמוד?'],
+   ['/tools/admissions', 'search', 'תנאי קבלה לתואר'],
+   ['/scholarships/finder', 'coins', 'מציאת מלגה'],
+   ['/money/coverage', 'pie', 'כמה מהתואר מכוסה?'],
+   ['/preparation/psychometric', 'book', 'הכנה לפסיכומטרי'],
+   ['/equipment/start-list', 'backpack', 'ציוד לתחילת הלימודים']
+  ];
+  const heading = (title, sub) => `<h2 class="section-title">${title}</h2>${sub ? `<p class="section-sub">${sub}</p>` : ''}`;
+  const named = S.partners.filter(p => !p.slot);
+  main().innerHTML = `<section class="m-hero" aria-labelledby="m-hero-title"><div class="m-hero__canvas"><div class="m-hero__text"><h1 id="m-hero-title" class="m-hero__title"><span>רוצה להתחיל ללמוד,</span><span>אבל אין לך כיוון?</span></h1><p class="m-hero__sub">שאלון כיוון, תנאי קבלה, מלגות וציוד. כל מה שחיילים משוחררים צריכים כדי להתחיל ללמוד, במקום אחד.</p><div class="m-hero__actions">${A.link('/tools/study-direction', 'בואו נמצא כיוון', 'btn primary big')}${A.link('/tools/admissions', 'לתנאי הקבלה', 'text-link m-hero__link')}</div></div><div class="m-hero__media">${photo('hero-beret.png', 'm-hero__img', true)}</div></div></section>`
+   + `<section class="section"><div class="container">${heading('הדרך שלכם ללימודים מתחילה כאן')}<ul class="m-tiles">${tiles.map(([p, ic, t]) => `<li><a class="m-tile" href="#${e(p)}">${icon(ic, 'm-tile__ico')}<strong>${e(t)}</strong></a></li>`).join('')}</ul></div></section>`
+   + `<section class="section"><div class="container"><div class="split"><div class="split__media">${photo('photo-study-group.png')}</div><div class="split__text"><h2 class="split__title"><span>יודעים מה ללמוד?</span><span>בודקים אם תתקבלו</span></h2><p>תנאי הקבלה של ${st[0][0]} תוכניות ב־${st[2][0]} אוניברסיטאות, עם קישור למקור ותאריך בדיקה. מזינים ציון פסיכומטרי, רואים כמה חסר, ומשווים עד שלוש תוכניות זו לצד זו.</p>${A.link('/tools/admissions', 'לבדיקת תנאי הקבלה', 'btn primary')}</div></div></div></section>`
+   + `<section class="section"><div class="container"><div class="split is-flipped"><div class="split__media">${photo('photo-scholarships.jpg')}</div><div class="split__text"><h2 class="split__title"><span>מסדרים את הכסף</span><span>לפני שנרשמים</span></h2><p>פיקדון, מלגת ממדים ומלגות נוספות. מחשבים כמה מהתואר כבר מכוסה, ובודקים ${st[3][0]} מלגות שפתוחות עכשיו או בבדיקה.</p><ul class="split__links"><li>${A.link('/money/coverage', 'כמה מהתואר מכוסה? ←', 'text-link')}</li><li>${A.link('/scholarships/finder', 'אילו מלגות כדאי לי לבדוק? ←', 'text-link')}</li><li>${A.link('/money/savings', 'מה עושים עם המענק והפיקדון? ←', 'text-link')}</li></ul><div class="segments" role="group" aria-label="קיצור למלגות לפי מי שאתם"><span>מלגות בשבילי:</span>${S.segments.map(x => A.link(`/scholarships/finder?attr=${x.id}`, x.label, 'chip-link', `data-segment="${x.id}"`)).join('')}</div></div></div></div></section>`
+   + `<section class="section"><div class="container">${heading('מתכוננים עם השותפים שלנו', 'הכנה לפסיכומטרי, חיסכון של המענק והפיקדון, ולימוד שפות.')}<ul class="logo-wall">${named.map(p => `<li>${A.link(`/partners/${p.id}`, p.name, 'logo-wall__item')}</li>`).join('')}</ul><p class="logo-wall__note">שמות לדוגמה עד חתימת הסכם. לוגו רשמי יוצג אחרי אישור השותף.</p><div class="section-more">${A.link('/partners', 'לכל השותפים וההטבות', 'btn outline')}</div></div></section>`
+   + (days.length ? `<section class="section"><div class="container">${heading('ימים פתוחים בקרוב', 'מכירים את הקמפוס לפני שנרשמים.')}<ul class="openday-list">${days.slice(0, 3).map(openDayRow).join('')}</ul><div class="section-more">${A.link('/open-days', 'לכל הימים הפתוחים', 'btn outline')}</div></div></section>` : '')
+   + `<section class="section"><div class="container">${heading('המדריכים שלנו', 'לקרוא לפני שמחליטים.')}${guideCards([['choose', 'photo-library.png', 'איך בוחרים בין תואר, קורס מקצועי ולימודי תעודה.'], ['psychometric', 'photo-exam-prep.png', 'מתי לגשת, כמה זמן להתכונן ואיך בוחרים קורס.'], ['popular50', 'photo-graduation.jpg', 'התארים המבוקשים בישראל, לפי תחומים.'], ['ba', 'photo-campus.png', 'מה חשוב לדעת לפני שנרשמים לתואר ראשון.']])}</div></section>`
    + `<section class="section"><div class="container"><div class="cta-band"><div><h2>רוצים לדבר עם מישהו?</h2><p>צוות למשתחרר יעזור לכם לבחור כיוון ולבדוק מה מתאים לכם.</p></div><button type="button" class="btn dark big" data-open-help>דברו איתנו</button></div></div></section>`;
  }
  function stationPage(id) {
@@ -99,7 +130,7 @@
   A.setMeta(`${s.name}: תחנה ${s.num} בדרך ללימודים | למשתחרר`, s.lead);
   const i = S.stations.indexOf(s), prev = S.stations[i - 1], next = S.stations[i + 1];
   const parts = S.partners.filter(p => (groupOf(p.group) || {}).station === id);
-  main().innerHTML = `<div class="container page-wrap">${A.breadcrumbs([{ name: `תחנה ${s.num}: ${s.name}` }])}<header class="page-heading station-hero"><span class="hero__badge">תחנה ${s.num} מתוך 5</span><h1>${icon(s.icon, 'head-ico')}${e(s.name)}</h1><p>${e(s.lead)}</p><ol class="station-steps" aria-label="התחנות">${S.stations.map(x => `<li class="${x.id === id ? 'is-current' : ''}">${A.link(`/stations/${x.id}`, `${x.num}. ${x.name}`, '', x.id === id ? 'aria-current="page"' : '')}</li>`).join('')}</ol></header><h2 class="block-title">הכלים בתחנה הזו</h2><div class="tool-grid">${s.tools.map(toolCard).join('')}</div>${parts.length ? `<h2 class="block-title">שותפים בתחנה הזו</h2><div class="offer-grid">${parts.map(p => offerCard(p, true)).join('')}</div>` : ''}<h2 class="block-title">מדריכים באתר למשתחרר</h2>${guideLinks(s.guides)}<nav class="station-nav" aria-label="מעבר בין תחנות">${prev ? A.link(`/stations/${prev.id}`, `→ תחנה ${prev.num}: ${prev.name}`, 'btn outline') : '<span></span>'}${next ? A.link(`/stations/${next.id}`, `תחנה ${next.num}: ${next.name} ←`, 'btn primary') : ''}</nav></div>`;
+  main().innerHTML = `<div class="container page-wrap">${A.breadcrumbs([{ name: `תחנה ${s.num}: ${s.name}` }])}<header class="page-heading station-hero has-photo"><div class="page-heading__text"><span class="page-heading__step">תחנה ${s.num} מתוך 5</span><h1>${e(s.name)}</h1><p>${e(s.lead)}</p></div>${s.photo ? `<div class="page-heading__photo">${photo(s.photo, '', true)}</div>` : ''}</header><ol class="station-steps" aria-label="התחנות">${S.stations.map(x => `<li class="${x.id === id ? 'is-current' : ''}">${A.link(`/stations/${x.id}`, `${x.num}. ${x.name}`, '', x.id === id ? 'aria-current="page"' : '')}</li>`).join('')}</ol><h2 class="block-title">הכלים בתחנה הזו</h2><div class="tool-grid">${s.tools.map(toolCard).join('')}</div>${parts.length ? `<h2 class="block-title">שותפים בתחנה הזו</h2><div class="offer-grid">${parts.map(p => offerCard(p, true)).join('')}</div>` : ''}<h2 class="block-title">מדריכים באתר למשתחרר</h2>${guideLinks(s.guides)}<nav class="station-nav" aria-label="מעבר בין תחנות">${prev ? A.link(`/stations/${prev.id}`, `→ תחנה ${prev.num}: ${prev.name}`, 'btn outline') : '<span></span>'}${next ? A.link(`/stations/${next.id}`, `תחנה ${next.num}: ${next.name} ←`, 'btn primary') : ''}</nav></div>`;
  }
  function partnersPage() {
   A.setMeta('השותפים של חטיבת הלימודים | למשתחרר', 'הכנה לפסיכומטרי, חיסכון והשקעה, לימוד שפות ומלגות: השותפים של למשתחרר והטבות למשתחררים.');
@@ -186,6 +217,29 @@
   main().querySelectorAll('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth' }); });
  }
 
+ // ---------- inner page hero (travel.lamishtahrer.co.il template) ----------
+ // Every page heading (category pages, tools, stations, money pages) becomes the travel-site photo hero:
+ // dark canvas, photo on the image side, yellow kicker, white title. The topic decides photo and kicker.
+ const TOPICS = {
+  preparation: ['photo-exam-prep.png', 'הכנה לתואר'], prep: ['photo-exam-prep.png', 'הכנה לתואר'],
+  equipment: ['photo-study-group.png', 'ציוד ללימודים'], courses: ['photo-library.png', 'הכשרות וקורסים'],
+  scholarships: ['photo-scholarships.jpg', 'מלגות'], money: ['photo-scholarships.jpg', 'מסדרים כסף'],
+  tools: ['photo-graduation.jpg', 'כלים'], 'open-days': ['photo-graduation.jpg', 'בודקים קבלה'],
+  benefits: ['photo-study-group.png', 'הטבות'], partners: ['photo-study-group.png', 'שותפים והטבות'],
+  glossary: ['photo-library.png', 'מילון מונחים'], my: ['photo-library.png', 'שמור במכשיר'],
+  planned: ['photo-library.png', 'בתכנון'], item: ['photo-library.png', 'פרטים מלאים'], dev: ['photo-library.png', 'פנימי']
+ };
+ function topicHero(m) {
+  const head = m.querySelector('.page-heading'); if (!head) return;
+  const [seg, sub] = location.hash.replace(/^#\/?/, '').split('?')[0].split('/');
+  if (seg === 'admin') return;
+  const st = seg === 'stations' && station(sub);
+  const [file, label] = st ? [st.photo, ''] : (TOPICS[seg] || TOPICS.tools);
+  head.classList.add('t-hero');
+  if (file) head.style.setProperty('--hero-img', `url("assets/${file}")`);
+  if (label && !head.querySelector('.page-heading__step, .tag, .t-kicker')) head.insertAdjacentHTML('afterbegin', `<span class="t-kicker">${e(label)}</span>`);
+ }
+
  // ---------- "talk to us" (demo lead) ----------
  function helpPanel() {
   if (document.getElementById('help-fab')) return;
@@ -231,13 +285,11 @@
   handles: path => routes.some(([re]) => re.test(path)),
   header: (path, helpers) => { A = helpers; return header(path); },
   footer: helpers => { A = helpers; return footer(); },
-  init: helpers => { A = helpers; helpPanel(); const hdr = document.getElementById('header'); const onScroll = () => hdr.classList.toggle('is-scrolled', window.scrollY > 4); window.addEventListener('scroll', onScroll, { passive: true }); onScroll(); window.addEventListener('beforeprint', () => document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-in'))); },
+  init: helpers => { A = helpers; helpPanel(); megaMenu(); const hdr = document.getElementById('header'); const onScroll = () => hdr.classList.toggle('is-scrolled', window.scrollY > 4); window.addEventListener('scroll', onScroll, { passive: true }); onScroll(); },
   // After each page render: entrance animation for the page and reveal-on-scroll for cards.
   afterRender() {
    const m = main(); m.classList.remove('page-enter'); void m.offsetWidth; m.classList.add('page-enter');
-   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-   const io = new IntersectionObserver(list => list.forEach(x => { if (x.isIntersecting) { x.target.classList.add('is-in'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' });
-   m.querySelectorAll('.section-title, .station-tile, .tool-card, .offer-card, .stats li, .guide-link, .openday').forEach((el, i) => { const r = el.getBoundingClientRect(); if (r.top < innerHeight) return; el.classList.add('reveal'); el.style.transitionDelay = `${(i % 4) * 60}ms`; io.observe(el); });
+   topicHero(m);
   },
   // Partner cards inside the existing category pages (prep courses, languages, scholarships).
   categoryExtras(categoryId, rootId, helpers) {

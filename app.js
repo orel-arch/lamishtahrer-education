@@ -11,7 +11,13 @@
  // Content saved before the study tools existed: add the new tool pages and the new home entry.
  for (const c of window.EDUCATION_DEFAULTS.categories) if (!db.categories.some(x=>x.id===c.id)) db.categories.push(clone(c));
  if (!db.admissions.length&&!db.institutions.length){db.institutions=clone(window.EDUCATION_DEFAULTS.institutions);db.admissions=clone(window.EDUCATION_DEFAULTS.admissions);}
- if (db.home.ctaPath==='/tools/checklist'&&db.home.ctaLabel==='בואו נעשה סדר') db.home={...db.home,...clone(window.EDUCATION_DEFAULTS.home)};
+ // Empty catalogs: demo items (demo-content.js) plus the real scholarships from tools-data.js, so topic pages are not blank.
+if (['products','courses','benefits','scholarships'].every(k=>!(db[k]||[]).length)) {
+ const demo=window.EDUCATION_DEMO||{};for(const k of ['products','courses','benefits'])db[k]=clone(demo[k]||[]);
+ const T=window.StudyToolsLogic,SD=window.STUDY_TOOLS_DATA,d=new Date(),now=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+ db.scholarships=(SD?SD.scholarships:[]).map(x=>{const st=T?T.scholarshipStatus(x,now):'';return {id:x.id,name:x.name,description:x.forWhom||'',category:'scholarship-list',url:x.applyUrl||x.sourceUrl||'',provider:x.provider||'',audience:x.forWhom||'',eligibility:(x.conditions||[]).join(' · '),amount:x.amount||'',commitment:x.volunteering==='yes'?'נדרשת התנדבות או חונכות':x.volunteering==='no'?'לא נדרשת התנדבות':'בחלק מהמסלולים',registration:st==='open'?'פתוחה':st==='closed'?'סגורה':'טרם אומת',dates:x.deadline?x.deadline.split('-').reverse().join('.'):(x.deadlineNote||''),reviewed:x.checked||'',source:x.sourceUrl||'',demo:'no',status:'published',seoTitle:'',metaDescription:''};});
+}
+if (db.home.ctaPath==='/tools/checklist'&&db.home.ctaLabel==='בואו נעשה סדר') db.home={...db.home,...clone(window.EDUCATION_DEFAULTS.home)};
  let checks = read(CHECK_KEY, {});
  if (!checks || typeof checks !== 'object' || Array.isArray(checks)) checks = {};
  let adminType = 'home';
@@ -80,7 +86,7 @@
  function isVisible(type,x) {
   if(type==='admissions') return !!(x.program&&x.year&&db.institutions.some(i=>i.id===x.institutionId&&i.status==='published'));
   if(!x.name||!x.description||!L.safeUrl(x.url)) return false;
-  if(type==='products'&&!L.safeUrl(x.image)) return false;
+  if(type==='products'&&!L.safeUrl(x.image)&&x.demo!=='yes') return false;
   if(type==='benefits'&&x.expires&&x.expires<today()) return false;
   return true;
  }
@@ -89,7 +95,7 @@
   const commercial=['products','courses','benefits'].includes(type);
   const provider=db.partners.find(p=>p.id===x.partnerId)?.name||x.provider;
   const heading=detail?'h1':'h3';
-  return `<article class="content-card">${x.demo==='yes'?'<span class="tag demo">נתוני הדגמה בלבד</span>':''}${commercial?'<span class="tag">תוכן מסחרי · קישור שותפים</span>':''}${type==='products'?`<img src="${e(L.safeUrl(x.image))}" alt="${e(x.name)}" loading="lazy" referrerpolicy="no-referrer">`:''}<${heading}>${e(x.name)}</${heading}>${provider?`<strong>${e(provider)}</strong>`:''}<p>${e(x.description)}</p><dl class="meta-list">${(detailFields[type]||[]).map(([key,label])=>`<dt>${label}</dt><dd>${e(x[key]||'טרם אומת')}</dd>`).join('')}${type==='courses'&&x.verified==='yes'?['price','duration','offer'].filter(key=>x[key]).map(key=>`<dt>${({price:'מחיר',duration:'משך',offer:'הטבה'})[key]}</dt><dd>${e(x[key])}</dd>`).join(''):''}</dl>${x.reviewed?`<small>בדיקה אחרונה: ${e(x.reviewed)}</small>`:''}${detail?'':link(`/item/${type}/${x.id}`,'לכל הפרטים ←','text-link')}${external(x.url,type==='scholarships'?'לאתר הרשמי':type==='products'?'לרכישה אצל השותף':'לפרטים אצל השותף',x.id,type,commercial)}</article>`;
+  return `<article class="content-card">${x.demo==='yes'?'<span class="tag demo">נתוני הדגמה בלבד</span>':''}${commercial?'<span class="tag">תוכן מסחרי · קישור שותפים</span>':''}${type==='products'?(L.safeUrl(x.image)?`<img src="${e(L.safeUrl(x.image))}" alt="${e(x.name)}" loading="lazy" referrerpolicy="no-referrer">`:`<div class="product-ph" aria-hidden="true">${icon('grid')}<span>תמונת מוצר תתווסף</span></div>`):''}<${heading}>${e(x.name)}</${heading}>${provider?`<strong>${e(provider)}</strong>`:''}<p>${e(x.description)}</p><dl class="meta-list">${(detailFields[type]||[]).map(([key,label])=>`<dt>${label}</dt><dd>${e(x[key]||'טרם אומת')}</dd>`).join('')}${type==='courses'&&x.verified==='yes'?['price','duration','offer'].filter(key=>x[key]).map(key=>`<dt>${({price:'מחיר',duration:'משך',offer:'הטבה'})[key]}</dt><dd>${e(x[key])}</dd>`).join(''):''}</dl>${x.reviewed?`<small>בדיקה אחרונה: ${e(x.reviewed)}</small>`:''}${detail?'':link(`/item/${type}/${x.id}`,'לכל הפרטים ←','text-link')}${external(x.url,type==='scholarships'?'לאתר הרשמי':type==='products'?'לרכישה אצל השותף':'לפרטים אצל השותף',x.id,type,commercial)}</article>`;
  }
  const toolInfo={gear:['start-gear','מה באמת צריך לקנות ללימודים?','בוחרים תחום ומסמנים מה כבר יש. הרשימה נשמרת במכשיר.'],scholarships:['scholarship-finder','אילו מלגות כדאי לי לבדוק?','מסננים לפי שלב, אזור ומוסד, ומכינים את המסמכים להגשה.']};
  function toolPromo(root,c) {const t=toolInfo[root.id],tc=t&&category(t[0]);if(!tc||tc.id===c.id)return '';return `<div class="tool-promo"><div><span class="tag">כלי</span><h2>${e(t[1])}</h2><p>${e(t[2])}</p></div>${link(catPath(tc),'לכלי ←','btn primary')}</div>`;}
@@ -102,7 +108,7 @@
   const filter=document.getElementById(type==='scholarships'?'audience-filter':'category-filter');
   const options=type==='scholarships'?[...new Set(rows.map(x=>x.audience).filter(Boolean))].map(v=>[v,v]):[...new Set(rows.map(x=>x.category).filter(Boolean))].map(v=>[v,category(v)?.name||v]);
   filter.innerHTML+=options.map(([value,label])=>`<option value="${e(value)}">${e(label)}</option>`).join('');
-  const update=()=>{const q=document.getElementById('catalog-search').value.trim().toLowerCase(),s=document.getElementById('status-filter')?.value;const matches=rows.filter(x=>(!q||[x.name,x.description,x.provider].join(' ').toLowerCase().includes(q))&&(!filter.value||(type==='scholarships'?x.audience:x.category)===filter.value)&&(!s||(x.registration||'טרם אומת')===s));document.getElementById('catalog-count').textContent=`${matches.length} תוצאות`;document.getElementById('catalog-results').innerHTML=matches.length?`<div class="cards">${matches.map(x=>itemCard(type,x)).join('')}</div>`:empty(rows.length?'לא נמצאו תוצאות':'התוכן כאן מתעדכן',rows.length?'נסו לשנות את החיפוש או הסינון.':'לא מוצגים פריטים ריקים או שותפים פיקטיביים. אפשר להוסיף רשומה עם פרטים וקישור תקין דרך ניהול הסקיצה.');};
+  const update=()=>{const q=document.getElementById('catalog-search').value.trim().toLowerCase(),s=document.getElementById('status-filter')?.value;const matches=rows.filter(x=>(!q||[x.name,x.description,x.provider].join(' ').toLowerCase().includes(q))&&(!filter.value||(type==='scholarships'?x.audience:x.category)===filter.value)&&(!s||(x.registration||'טרם אומת')===s));document.getElementById('catalog-count').textContent=matches.length===1?'תוצאה אחת':`${matches.length} תוצאות`;document.getElementById('catalog-results').innerHTML=matches.length?`<div class="cards">${matches.map(x=>itemCard(type,x)).join('')}</div>`:empty(rows.length?'לא נמצאו תוצאות':'התוכן כאן מתעדכן',rows.length?'נסו לשנות את החיפוש או הסינון.':'לא מוצגים פריטים ריקים או שותפים פיקטיביים. אפשר להוסיף רשומה עם פרטים וקישור תקין דרך ניהול הסקיצה.');};
   document.getElementById('catalog-search').oninput=update;filter.onchange=update;if(document.getElementById('status-filter'))document.getElementById('status-filter').onchange=update;update();
  }
  // Prototype CMS: inputs, draft/published/hidden state, editable taxonomy and safe JSON handoff.

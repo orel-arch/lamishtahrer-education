@@ -4,8 +4,8 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const root = __dirname;
-const types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.woff2':'font/woff2','.json':'application/json; charset=utf-8'};
-const allowed = new Set(['index.html','style.css','tools.css','data.js','logic.js','app.js','tools-data.js','tools-logic.js','tools.js','site-data.js','site.js','site.css']);
+const types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.woff2':'font/woff2','.json':'application/json; charset=utf-8','.png':'image/png','.jpg':'image/jpeg'};
+const allowed = new Set(['index.html','style.css','tools.css','data.js','logic.js','app.js','tools-data.js','tools-logic.js','tools.js','site-data.js','site.js','site.css','demo-content.js']);
 const server = http.createServer((req,res) => {
   res.setHeader('X-Robots-Tag','noindex, nofollow');
   res.setHeader('X-Content-Type-Options','nosniff');

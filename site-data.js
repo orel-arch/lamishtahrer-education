@@ -10,7 +10,7 @@ window.SITE_DATA = {
  // tools[].status: live = עובד בסקיצה, new = נבנה בגרסה הזו, planned = אפיון בלבד (עמוד /planned/<id>)
  stations: [
   {
-   id: 'direction', num: 1, name: 'מוצאים כיוון', icon: 'compass',
+   id: 'direction', photo: 'photo-library.png', num: 1, name: 'מוצאים כיוון', icon: 'compass',
    lead: 'עוד לא יודעים מה ללמוד? מתחילים ממה שמעניין אתכם, ומגיעים לשלושה כיוונים עם הסבר.',
    tools: [
     { title: 'מה מתאים לי ללמוד?', desc: 'שאלון של 5 שאלות שמחזיר עד שלושה כיווני לימוד.', path: '/tools/study-direction', status: 'live' },
@@ -19,7 +19,7 @@ window.SITE_DATA = {
    guides: ['choose', 'popular50', 'noDirection']
   },
   {
-   id: 'admissions', num: 2, name: 'בודקים קבלה', icon: 'search',
+   id: 'admissions', photo: 'photo-campus.png', num: 2, name: 'בודקים קבלה', icon: 'search',
    lead: 'מה דורשים ממך בכל אוניברסיטה, כמה חסר בפסיכומטרי ומה הצעד הבא.',
    tools: [
     { title: 'תנאי קבלה לתואר', desc: 'דרישות של 6 אוניברסיטאות עם מקור ותאריך בדיקה.', path: '/tools/admissions', status: 'live' },
@@ -30,7 +30,7 @@ window.SITE_DATA = {
    guides: ['ba', 'popular50']
   },
   {
-   id: 'money', num: 3, name: 'מסדרים כסף', icon: 'coins',
+   id: 'money', photo: 'photo-scholarships.jpg', num: 3, name: 'מסדרים כסף', icon: 'coins',
    lead: 'פיקדון, מלגות וחיסכון: כמה מהתואר כבר מכוסה, ומה עושים עם מה שנשאר.',
    tools: [
     { title: 'כמה מהתואר מכוסה?', desc: 'פיקדון ומלגת ממדים מול שכר הלימוד, שנה אחרי שנה.', path: '/money/coverage', status: 'new' },
@@ -42,7 +42,7 @@ window.SITE_DATA = {
    guides: ['scholarships', 'finance', 'investing']
   },
   {
-   id: 'prep', num: 4, name: 'מתכוננים', icon: 'book',
+   id: 'prep', photo: 'photo-exam-prep.png', num: 4, name: 'מתכוננים', icon: 'book',
    lead: 'פסיכומטרי, אנגלית, שפות ובגרויות: מה צריך בשביל התואר שבחרתם, ואיפה לומדים.',
    tools: [
     { title: 'פסיכומטרי', desc: 'קורסי הכנה של השותפים שלנו.', path: '/preparation/psychometric', status: 'live' },
@@ -53,7 +53,7 @@ window.SITE_DATA = {
    guides: ['psychometric', 'mechina']
   },
   {
-   id: 'ready', num: 5, name: 'מגיעים מוכנים', icon: 'backpack',
+   id: 'ready', photo: 'photo-study-group.png', num: 5, name: 'מגיעים מוכנים', icon: 'backpack',
    lead: 'מה לקנות, מה לסדר ומתי: מגיעים ליום הראשון בלי הפתעות.',
    tools: [
     { title: 'מה באמת צריך לקנות?', desc: 'צ׳קליסט ציוד לפי תחום.', path: '/equipment/start-list', status: 'live' },
@@ -63,6 +63,31 @@ window.SITE_DATA = {
    guides: ['certificate']
   }
  ],
+
+ // ---------- התפריט הראשי (לפי הסקיצה של המנהל, 23.12.2026) ----------
+ // במחשב: מעבר עכבר על הלשוניות פותח את כל העמודות. במובייל: כל לשונית נפתחת בנפרד.
+ menu: [
+  { name: 'הכנה לתואר', path: '/preparation', items: [['/preparation/psychometric', 'פסיכומטרי'], ['/preparation/amiranet', 'אמירנט'], ['/preparation/bagrut', 'שיפור והשלמת בגרויות']] },
+  { name: 'ציוד', path: '/equipment', items: [['/equipment/computers-tablets', 'מחשבים וטאבלטים'], ['/equipment/computer-accessories', 'אביזרי מחשב'], ['/equipment/calculators', 'מחשבונים וציוד מקצועי'], ['/equipment/stationery', 'מחברות וכלי כתיבה'], ['/equipment/bags', 'תיקים וארגון'], ['/equipment/headphones-charging', 'אוזניות וטעינה']] },
+  { name: 'הכשרות וקורסים מקצועיים', path: '/courses', items: [['/courses/languages', 'שפות'], ['/money/savings', 'השקעות והפניות לקופות']] },
+  { name: 'מלגות', path: '/scholarships', items: [['/scholarships/finder', 'מאתר המלגות'], ['/scholarships/finder?focus=perach', 'פר״ח'], ['/scholarships/finder?focus=impact', 'אימפקט']] },
+  { name: 'כלים', path: '/tools', items: [['/tools/admissions', 'מחשבון דרישות לתואר'], ['/tools', 'כלים נוספים']] },
+  { name: 'הטבות', path: '/benefits', items: [['/benefits/all', 'כל ההטבות'], ['/partners', 'השותפים שלנו']] }
+ ],
+ menuFooter: ['/tools/checklist', 'צ׳קליסט לקראת הלימודים'],
+
+ // ---------- תמונות ----------
+ // כל התמונות נלקחו מהאתר הראשי (lamishtahrer.co.il/wp-content/uploads) ונשמרו ב־assets/.
+ // לפני עלייה לאוויר: לוודא שרישיון התמונה מכסה גם את אתר הלימודים, או להחליף בצילום מקורי.
+ photos: {
+  'hero-beret.png': { alt: 'בחור צעיר זורק כומתה צבאית באוויר', source: '2026/04 (עמוד הבית של האתר הראשי)' },
+  'photo-library.png': { alt: 'סטודנט מעיין בספר בין מדפי ספרייה', source: '2024/11/New-Student.png' },
+  'photo-campus.png': { alt: 'מבואה של קמפוס עם סטודנטים על המדרגות', source: '2024/11/Before-Acadamy.png' },
+  'photo-scholarships.jpg': { alt: 'צנצנת מטבעות וכובע סיום על ערימת ספרים', source: '2025/02/scholarships.jpeg' },
+  'photo-exam-prep.png': { alt: 'סטודנטים מתרגלים מבחן ליד מחשב נייד', source: '2024/11/Study-for-a-test.png' },
+  'photo-study-group.png': { alt: 'שני סטודנטים לומדים יחד ליד שולחן עם ספרים', source: '2024/11/A-student-studies.png' },
+  'photo-graduation.jpg': { alt: 'בוגרים זורקים כובעי סיום לשמיים', source: '2025/02/Degree-completion.jpeg' }
+ },
 
  // ---------- מחשבון "כמה מהתואר מכוסה" ----------
  // לפי עמוד המלגה באתר האגף (נבדק 22.11.2026): עד 85% משכר הלימוד, עד 10,372.55 ₪ בשנה בתשפ"ז,
