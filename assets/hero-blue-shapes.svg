@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+ <!-- Studies hero background: crisp vector shapes in a range of blues. Light on the right (RTL text side, navy text), deeper on the left behind the figure. -->
+ <defs>
+  <linearGradient id="base" x1="1" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#D6F0FE"/>
+   <stop offset=".45" stop-color="#9FDCFB"/>
+   <stop offset="1" stop-color="#4EB3F2"/>
+  </linearGradient>
+  <linearGradient id="deep" x1="0" y1="0" x2="1" y2="1">
+   <stop offset="0" stop-color="#1E6FD9"/>
+   <stop offset="1" stop-color="#3A96EC"/>
+  </linearGradient>
+  <linearGradient id="sky" x1="0" y1="1" x2="1" y2="0">
+   <stop offset="0" stop-color="#7FCFFA"/>
+   <stop offset="1" stop-color="#B9E6FD"/>
+  </linearGradient>
+ </defs>
+ <rect width="1440" height="900" fill="url(#base)"/>
+ <path d="M-80 260C60 170 250 190 360 300s120 260 40 380-260 210-420 170V260Z" fill="url(#deep)" opacity=".9"/>
+ <path d="M420 640c90-80 230-90 320-10s100 210 20 290H360c-30-100-20-210 60-280Z" fill="#2F86E6" opacity=".55"/>
+ <path d="M120-60c120 40 170 150 120 240S70 290-60 250V-60Z" fill="#0D4DA6" opacity=".35"/>
+ <path d="M560-40c130-30 260 30 290 140s-60 210-190 220-220-60-230-160 20-180 130-200Z" fill="url(#sky)" opacity=".75"/>
+ <path d="M1180 40c120-40 260 0 300 110v220c-100 70-250 60-330-30s-90-260 30-300Z" fill="#E6F6FF" opacity=".8"/>
+ <path d="M940 560c110-70 260-50 340 40s70 230-20 300H880c-60-110-50-270 60-340Z" fill="#8ED5FB" opacity=".55"/>
+ <path d="M700 300c60-40 140-30 180 20s30 130-30 170-150 30-190-20-20-130 40-170Z" fill="#5FBDF5" opacity=".35"/>
+ <circle cx="1330" cy="760" r="90" fill="#C4EAFE" opacity=".7"/>
+ <circle cx="300" cy="120" r="46" fill="#7FCFFA" opacity=".6"/>
+</svg>

@@ -104,28 +104,6 @@
   return best;
  }
 
- // ---------- Tool 3: equipment ----------
- function equipmentFor(data, directionId) {
-  const direction = data.directions.find(d => d.id === directionId);
-  const listId = direction && direction.equipment;
-  const list = listId && data.equipmentLists[listId];
-  const items = data.equipmentBase.map(x => ({ ...x }));
-  if (list) for (const extra of list.items) {
-   const i = items.findIndex(x => x.id === extra.id);
-   if (i >= 0) items[i] = { ...items[i], ...extra }; else items.push({ ...extra });
-  }
-  return { isBase: !list, items };
- }
- function shareText(fieldName, groups, items, url) {
-  const lines = [`רשימת ציוד כללית לתחילת לימודי ${fieldName} (למשתחרר)`];
-  for (const g of groups) {
-   const inGroup = items.filter(x => x.group === g.id);
-   if (inGroup.length) lines.push('', `${g.label}:`, ...inGroup.map(x => `• ${x.name}`));
-  }
-  lines.push('', `הרשימה המלאה עם הסברים: ${url}`);
-  return lines.join('\n');
- }
-
  // ---------- Admissions: degree search, psychometric check against published thresholds ----------
  const norm = v => String(v || '').replace(/[֑-ׇ״"'׳־\-\s]+/g, '').toLowerCase();
  function matchDegree(records, query) {
@@ -198,6 +176,6 @@
   return 'referral';
  }
 
- const api = { emptyAnswers, normalizeAnswers, rankDirections, refineCandidates, nextStep, prevStep, stepComplete, firstIncomplete, scholarshipStatus, filterScholarships, suggestFilterRemoval, equipmentFor, shareText, matchDegree, parsePsychometric, psychometricCheck, admissionActions, parseAmount, coverageCalc, isMobilePhone, trafficSource, FILTER_KEYS };
+ const api = { emptyAnswers, normalizeAnswers, rankDirections, refineCandidates, nextStep, prevStep, stepComplete, firstIncomplete, scholarshipStatus, filterScholarships, suggestFilterRemoval, matchDegree, parsePsychometric, psychometricCheck, admissionActions, parseAmount, coverageCalc, isMobilePhone, trafficSource, FILTER_KEYS };
  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.StudyToolsLogic = api;
 })(typeof window !== 'undefined' ? window : globalThis);

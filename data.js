@@ -1,19 +1,11 @@
 window.EDUCATION_DEFAULTS = {
  version: 1,
- home: { title:'רוצה להתחיל ללמוד, אבל אין לך כיוון?', intro:'חמש שאלות קצרות על מה שמעניין אותך ואיך תרצה שייראה היום שלך. בסוף מקבלים עד שלושה כיווני לימוד, עם הסבר שמבוסס על התשובות שלך.', ctaLabel:'בואו נמצא כיוון', ctaPath:'/tools/study-direction', aboutTitle:'פחות לחפש. יותר להתקדם.', aboutText:'תנאי קבלה, הכנה למבחנים, מלגות ותקציב. ריכזנו את הצעדים במקום אחד, כדי שתוכלו להתמקד במה שרלוונטי לכם.', seoTitle:'לימודים לצעירים ולחיילים משוחררים | למשתחרר', description:'מתכוננים ללימודים עם צ׳קליסט, מחשבון תקציב, השוואת תנאי קבלה, ציוד והטבות.' },
+ home: { title:'רוצה להתחיל ללמוד, אבל אין לך כיוון?', intro:'חמש שאלות קצרות על מה שמעניין אותך ואיך תרצה שייראה היום שלך. בסוף מקבלים עד שלושה כיווני לימוד, עם הסבר שמבוסס על התשובות שלך.', ctaLabel:'בואו נמצא כיוון', ctaPath:'/tools/study-direction', aboutTitle:'פחות לחפש. יותר להתקדם.', aboutText:'תנאי קבלה, הכנה למבחנים, מלגות ותקציב. ריכזנו את הצעדים במקום אחד, כדי שתוכלו להתמקד במה שרלוונטי לכם.', seoTitle:'לימודים לצעירים ולחיילים משוחררים | למשתחרר', description:'מתכוננים ללימודים עם צ׳קליסט, מחשבון תקציב, השוואת תנאי קבלה והטבות.' },
  categories: [
  {id:'prep',parent:'',slug:'preparation',name:'הכנה לתואר',description:'בוחרים את ההכנה שמתאימה לדרישות המסלול שלכם.',icon:'book'},
  {id:'psychometric',parent:'prep',slug:'psychometric',name:'פסיכומטרי',description:'בדקו אם המסלול דורש פסיכומטרי, מה מועדי הבחינה ואיזו דרך הכנה מתאימה לכם.'},
  {id:'amiranet',parent:'prep',slug:'amiranet',name:'אמירנט',description:'בדקו את דרישות האנגלית והסיווג במוסד שבחרתם, ובהתאם את אפשרויות ההכנה.'},
  {id:'bagrut',parent:'prep',slug:'bagrut',name:'השלמת ושיפור בגרויות',description:'לפני שנרשמים להשלמה או לשיפור, בדקו אילו מקצועות וציונים רלוונטיים למסלול שלכם.'},
- {id:'gear',parent:'',slug:'equipment',name:'ציוד ללימודים',description:'ציוד שמתאים למסלול, להרגלי הלמידה ולתקציב שלכם. לא כל פריט נחוץ לכל סטודנט.',icon:'bag'},
- {id:'computers',parent:'gear',slug:'computers-tablets',name:'מחשבים וטאבלטים',description:'מתאימים את המכשיר לתוכנות ולדרישות של מסלול הלימודים.'},
- {id:'accessories',parent:'gear',slug:'computer-accessories',name:'אביזרי מחשב',description:'משלימים את סביבת העבודה לפי הצורך.'},
- {id:'calculators',parent:'gear',slug:'calculators',name:'מחשבונים וציוד מקצועי',description:'בודקים עם החוג איזה דגם מותר או נדרש לפני הרכישה.'},
- {id:'start-gear',parent:'gear',slug:'start-list',name:'מה באמת צריך לקנות?',description:'צ׳קליסט ציוד לפי תחום: מה צריך להתחלה, מה לחכות להנחיות החוג ומה לפי העדפה.'},
- {id:'stationery',parent:'gear',slug:'stationery',name:'מחברות וכלי כתיבה',description:'בוחרים את דרך הסיכום הנוחה לכם, דיגיטלית או על נייר.'},
- {id:'bags',parent:'gear',slug:'bags',name:'תיקים וארגון',description:'ציוד לארגון יום הלימודים ולנשיאה נוחה.'},
- {id:'audio',parent:'gear',slug:'headphones-charging',name:'אוזניות וטעינה',description:'אביזרים ללמידה בבית, בקמפוס ובדרך.'},
  {id:'courses',parent:'',slug:'courses',name:'הכשרות וקורסים',description:'אפשרויות לימוד של שותפים, לפי תחום וקהל יעד.',icon:'spark'},
  {id:'languages',parent:'courses',slug:'languages',name:'שפות',description:'מסלולי לימוד שפה לפי הרמה והמטרה שלכם.'},
  {id:'finance',parent:'courses',slug:'capital-markets',name:'השקעות ושוק ההון',description:'קורסים חיצוניים בתחום. הצגת קורס אינה המלצה להשקעה או הבטחה לתשואה.'},
@@ -35,10 +27,9 @@ window.EDUCATION_DEFAULTS = {
  {id:'registration',title:'מועדי הרשמה ומסמכים',description:'לרשום את המועדים ולהכין את המסמכים המבוקשים.',path:'/tools/admissions'},
  {id:'scholarships',title:'חיפוש מלגות',description:'לבדוק זכאות, מועדים ומחויבות נדרשת.',path:'/scholarships/directory'},
  {id:'budget',title:'תכנון תקציב',description:'לחבר הכנסות והוצאות לתמונה שנתית אחת.',path:'/tools/budget'},
- {id:'gear',title:'רכישת ציוד מתאים',description:'לקנות לפי דרישות המסלול והציוד שכבר יש לכם.',path:'/equipment'},
- {id:'start',title:'הכנות לתחילת הלימודים',description:'מערכת שעות, דרכי הגעה והיכרות עם מערכות המוסד.',path:'/tools/checklist'}
+  {id:'start',title:'הכנות לתחילת הלימודים',description:'מערכת שעות, דרכי הגעה והיכרות עם מערכות המוסד.',path:'/tools/checklist'}
  ],
- partners:[], products:[], courses:[], scholarships:[], benefits:[],
+ partners:[], courses:[], scholarships:[], benefits:[],
  institutions:[
  {id:'huji',name:'האוניברסיטה העברית',url:'https://info.huji.ac.il/',calculatorUrl:'https://go.huji.ac.il/',status:'published'},
  {id:'technion',name:'הטכניון',url:'https://admissions.technion.ac.il/',calculatorUrl:'https://admissions.technion.ac.il/sekem-calculator/',status:'published'},

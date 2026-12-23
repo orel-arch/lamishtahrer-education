@@ -1,15 +1,14 @@
-/* UI for the three study tools. Content lives in tools-data.js, pure logic in tools-logic.js. */
+/* UI for the study tools. Content lives in tools-data.js, pure logic in tools-logic.js. */
 (() => {
  'use strict';
  const D = window.STUDY_TOOLS_DATA, T = window.StudyToolsLogic;
- const KEYS = { quiz: 'lamishtahrer-direction-quiz-v1', docs: 'lamishtahrer-scholarship-docs-v1', gear: 'lamishtahrer-equipment-v1', gearField: 'lamishtahrer-equipment-field-v1', saved: 'lamishtahrer-saved-programs-v1' };
+ const KEYS = { quiz: 'lamishtahrer-direction-quiz-v1', docs: 'lamishtahrer-scholarship-docs-v1', saved: 'lamishtahrer-saved-programs-v1' };
  const savedIds = () => { const v = read(KEYS.saved, []); return Array.isArray(v) ? v.filter(x => typeof x === 'string') : []; };
- const PATHS = { quiz: '/tools/study-direction', scholarships: '/scholarships/finder', gear: '/equipment/start-list', admissions: '/tools/admissions' };
+ const PATHS = { quiz: '/tools/study-direction', scholarships: '/scholarships/finder', admissions: '/tools/admissions' };
  const META = {
   [PATHS.quiz]: ['מה מתאים לי ללמוד? שאלון כיוון ללימודים | למשתחרר', 'חמש שאלות קצרות על מה שמעניין אותך ואיך תרצה שייראה יום העבודה שלך, ועד שלושה כיווני לימוד עם הסבר אישי.'],
   [PATHS.scholarships]: ['אילו מלגות כדאי לי לבדוק? מאתר מלגות למשוחררים | למשתחרר', 'סינון מלגות לפי שלב בלימודים, אזור, מוסד ונכונות להתנדב, עם מקור רשמי, תאריך בדיקה ורשימת מסמכים להגשה.'],
-  [PATHS.admissions]: ['מה צריך כדי להתקבל לתואר? תנאי קבלה לפי מוסד | למשתחרר', 'מחפשים תואר ורואים את דרישות הקבלה של האוניברסיטאות: סכם, פסיכומטרי, בגרות ואנגלית, עם מקור ותאריך בדיקה ומה הצעד הבא.'],
-  [PATHS.gear]: ['מה באמת צריך לקנות ללימודים? צ׳קליסט ציוד | למשתחרר', 'רשימת ציוד לפי תחום: מה צריך להתחלה, מה לחכות להנחיות החוג ומה לפי העדפה. ההתקדמות נשמרת במכשיר.']
+  [PATHS.admissions]: ['מה צריך כדי להתקבל לתואר? תנאי קבלה לפי מוסד | למשתחרר', 'מחפשים תואר ורואים את דרישות הקבלה של האוניברסיטאות: סכם, פסיכומטרי, בגרות ואנגלית, עם מקור ותאריך בדיקה ומה הצעד הבא.']
  };
  let A; // helpers from app.js
  const main = () => document.getElementById('main');
@@ -99,7 +98,7 @@
  }
  function directionCard(d, a, why) {
   const isCompared = compare.includes(d.id);
-  return `<article class="direction-card" id="dir-${e(d.id)}"><span class="tag">${e(a.track === 'course' ? 'קורס או הכשרה' : a.track === 'degree' ? 'תואר' : d.tracks.degree && d.tracks.course ? 'תואר או הכשרה' : d.tracks.degree ? 'תואר' : 'הכשרה')}</span><h2>${e(d.name)}</h2>${why}<dl class="meta-list"><dt>דוגמה למשימה מהתחום</dt><dd>${e(d.example)}</dd><dt>סוג המסלול</dt><dd>${e(trackText(d, a.track))}</dd></dl><label class="pick compare-pick"><input type="checkbox" data-compare="${e(d.id)}" ${isCompared ? 'checked' : ''}> להשוואה</label><div class="card-actions"><button type="button" class="btn primary" data-lead="${e(d.id)}" aria-expanded="${openLead === d.id}" aria-controls="lead-${e(d.id)}">מעניין אותי לשמוע עוד</button><div class="card-links">${A.link(`${PATHS.gear}?field=${d.id}&from=quiz`, 'ציוד לתחום הזה ←', 'text-link')}${A.link(`${PATHS.scholarships}?stage=${a.track === 'course' ? 'vocational' : 'year1'}&from=quiz`, 'מלגות שכדאי לבדוק ←', 'text-link')}${d.admissionsDegree && a.track !== 'course' ? A.link(`${PATHS.admissions}?degree=${encodeURIComponent(d.admissionsDegree)}`, 'תנאי קבלה לתואר ←', 'text-link') : ''}</div></div><div id="lead-${e(d.id)}" class="lead-slot">${openLead === d.id ? leadForm(d) : ''}</div></article>`;
+  return `<article class="direction-card" id="dir-${e(d.id)}"><span class="tag">${e(a.track === 'course' ? 'קורס או הכשרה' : a.track === 'degree' ? 'תואר' : d.tracks.degree && d.tracks.course ? 'תואר או הכשרה' : d.tracks.degree ? 'תואר' : 'הכשרה')}</span><h2>${e(d.name)}</h2>${why}<dl class="meta-list"><dt>דוגמה למשימה מהתחום</dt><dd>${e(d.example)}</dd><dt>סוג המסלול</dt><dd>${e(trackText(d, a.track))}</dd></dl><label class="pick compare-pick"><input type="checkbox" data-compare="${e(d.id)}" ${isCompared ? 'checked' : ''}> להשוואה</label><div class="card-actions"><button type="button" class="btn primary" data-lead="${e(d.id)}" aria-expanded="${openLead === d.id}" aria-controls="lead-${e(d.id)}">מעניין אותי לשמוע עוד</button><div class="card-links">${A.link(`${PATHS.scholarships}?stage=${a.track === 'course' ? 'vocational' : 'year1'}&from=quiz`, 'מלגות שכדאי לבדוק ←', 'text-link')}${d.admissionsDegree && a.track !== 'course' ? A.link(`${PATHS.admissions}?degree=${encodeURIComponent(d.admissionsDegree)}`, 'תנאי קבלה לתואר ←', 'text-link') : ''}</div></div><div id="lead-${e(d.id)}" class="lead-slot">${openLead === d.id ? leadForm(d) : ''}</div></article>`;
  }
  function resultsPage(a) {
   const ranked = T.rankDirections(D.directions, a, D.quiz.weights), top = ranked.slice(0, 3), refine = T.refineCandidates(ranked, a);
@@ -263,37 +262,6 @@
   main().querySelector(`[data-doc-progress="${id}"]`).textContent = `סימנת ${done} מתוך ${s.documents.length}. הסימון נשמר במכשיר הזה.`;
  }
 
- // ============ Tool 3: equipment ============
- function gearPage() {
-  const q = query();
-  let field = q.get('field') || read(KEYS.gearField, '');
-  if (field && !direction(field)) field = '';
-  const fromQ = q.get('from') === 'quiz' && field;
-  write(KEYS.gearField, field);
-  const { isBase, items } = T.equipmentFor(D, field), owned = (read(KEYS.gear, {})[field || 'base']) || {};
-  const d = direction(field), fieldName = d ? d.name : 'כל התחומים';
-  const shareUrl = `${location.origin}${location.pathname}#${PATHS.gear}?field=${encodeURIComponent(field)}&src=wa`;
-  const text = T.shareText(fieldName, D.equipmentGroups, items, shareUrl);
-  const have = items.filter(x => owned[x.id]).length;
-  const groups = D.equipmentGroups.map(g => { const list = items.filter(x => x.group === g.id); return list.length ? `<section class="gear-group" aria-labelledby="g-${g.id}"><h2 id="g-${g.id}">${e(g.label)} <span class="count">${list.filter(x => !owned[x.id]).length} חסרים</span></h2><ul class="gear-list">${list.map(x => gearItem(x, !!owned[x.id])).join('')}</ul></section>` : ''; }).join('');
-  main().innerHTML = `<div class="container page-wrap" id="gear-page">${A.breadcrumbs([{ name: 'ציוד ללימודים', path: '/equipment' }, { name: 'מה באמת צריך לקנות?' }])}<div class="page-heading"><h1>מה באמת צריך לקנות ללימודים?</h1><p>בוחרים תחום ומסמנים מה כבר יש. הרשימה מחולקת למה שצריך עכשיו, למה שכדאי לחכות איתו ולמה שתלוי בהעדפה שלך.</p></div><div class="gear-top"><label class="field" for="gear-field">תחום לימודים<select id="gear-field"><option value="">עוד לא בחרתי / אחר</option>${D.directions.map(x => `<option value="${x.id}" ${x.id === field ? 'selected' : ''}>${e(x.name)}</option>`).join('')}</select></label><div class="gear-progress" role="status"><strong>יש לך ${have} מתוך ${items.length}</strong><span class="small">הסימונים נשמרים במכשיר הזה בלבד.</span>${have ? '<button type="button" class="text-link plain" data-gear-reset>איפוס הסימונים</button>' : ''}</div></div>${fromQ ? '<p class="notice green">התחום נבחר לפי תוצאות השאלון. אפשר לשנות אותו.</p>' : ''}${isBase ? `<p class="notice"><strong>רשימת בסיס.</strong> ${d ? `עדיין אין רשימה ייעודית ל${e(d.name)}.` : 'לא נבחר תחום.'} אלה פריטים שמתאימים לרוב התחומים.</p>` : ''}<p class="small muted">דרישות טכניות של מוסדות מוצגות רק כשיש להן מקור. עדיין לא הוזנו דרישות כאלה, לכן לפני קנייה של מחשב או תוכנה בדקו את דרישות החוג.</p>${groups}<section class="share-box"><h2>שיתוף בוואטסאפ</h2><p>משתפים את <strong>הרשימה הכללית</strong> של ${e(fieldName)}, בלי הסימונים שלך.</p><a class="btn outline" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener noreferrer" data-share>שיתוף הרשימה הכללית ↗</a></section><p class="skip-quiz">${A.link(`${PATHS.scholarships}`, 'אילו מלגות כדאי לבדוק? ←', 'text-link')}</p></div>`;
-  const root = document.getElementById('gear-page');
-  root.querySelector('#gear-field').onchange = ev => { location.hash = `${PATHS.gear}?field=${ev.target.value}`; };
-  root.addEventListener('change', ev => {
-   const id = ev.target.dataset.own; if (!id) return;
-   const all = read(KEYS.gear, {}), key = field || 'base'; all[key] = { ...(all[key] || {}), [id]: ev.target.checked }; write(KEYS.gear, all);
-   const y = window.scrollY; gearPage(); window.scrollTo(0, y); main().querySelector(`[data-own="${id}"]`).focus({ preventScroll: true });
-  });
-  root.addEventListener('click', ev => {
-   const b = ev.target.closest('[data-benefit]'); if (b) A.track('equipment_benefit_click', 'equipment', b.dataset.benefit);
-   if (ev.target.closest('[data-share]')) A.track('equipment_share', 'equipment', field || 'base');
-   if (ev.target.closest('[data-gear-reset]')) { const all = read(KEYS.gear, {}); delete all[field || 'base']; write(KEYS.gear, all); gearPage(); A.toast('הסימונים אופסו'); }
-  });
- }
- function gearItem(x, owned) {
-  const benefit = x.benefit && D.benefits[x.benefit];
-  return `<li class="gear-item ${owned ? 'owned' : ''}"><div class="gear-text"><h3>${e(x.name)}</h3><p>${e(x.why)}</p>${owned && x.check ? `<p class="check-before"><strong>מה לבדוק לפני שמחליפים:</strong> ${e(x.check.replace(/^לפני שמחליפים: /, ''))}</p>` : ''}${!owned && benefit ? `<p class="benefit"><a class="text-link" href="${e(benefit.url)}" target="_blank" rel="noopener noreferrer sponsored nofollow" data-benefit="${e(x.id)}">${e(benefit.label)} ↗</a> <span class="small">${e(benefit.note)}</span></p>` : ''}</div><label class="own-toggle"><input type="checkbox" data-own="${e(x.id)}" ${owned ? 'checked' : ''}><span>כבר יש לי</span></label></li>`;
- }
 
  // ============ Admissions: requirements by degree + next step ============
  let admScore = null, admCompare = [];
@@ -388,7 +356,7 @@
  }
 
  // ============ routing ============
- const handlers = { [PATHS.quiz]: quizPage, [PATHS.scholarships]: scholarshipsPage, [PATHS.gear]: gearPage, [PATHS.admissions]: admissionsPage };
+ const handlers = { [PATHS.quiz]: quizPage, [PATHS.scholarships]: scholarshipsPage, [PATHS.admissions]: admissionsPage };
  window.StudyTools = {
   paths: PATHS,
   handles: path => !!handlers[path],

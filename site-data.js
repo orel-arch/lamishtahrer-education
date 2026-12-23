@@ -54,10 +54,9 @@ window.SITE_DATA = {
   },
   {
    id: 'ready', photo: 'photo-study-group.png', num: 5, name: 'מגיעים מוכנים', icon: 'backpack',
-   lead: 'מה לקנות, מה לסדר ומתי: מגיעים ליום הראשון בלי הפתעות.',
+   lead: 'מה לסדר ומתי: מגיעים ליום הראשון בלי הפתעות.',
    tools: [
-    { title: 'מה באמת צריך לקנות?', desc: 'צ׳קליסט ציוד לפי תחום.', path: '/equipment/start-list', status: 'live' },
-    { title: 'צ׳קליסט לקראת הלימודים', desc: 'שמונה צעדים מההחלטה ועד היום הראשון.', path: '/tools/checklist', status: 'live' },
+    { title: 'צ׳קליסט לקראת הלימודים', desc: 'שבעה צעדים מההחלטה ועד היום הראשון.', path: '/tools/checklist', status: 'live' },
     { title: 'לוח זמנים לאחור', desc: 'בוחרים מתי מתחילים, ומקבלים את כל המועדים.', path: '/planned/timeline', status: 'planned' }
    ],
    guides: ['certificate']
@@ -68,11 +67,9 @@ window.SITE_DATA = {
  // במחשב: מעבר עכבר על הלשוניות פותח את כל העמודות. במובייל: כל לשונית נפתחת בנפרד.
  menu: [
   { name: 'הכנה לתואר', path: '/preparation', items: [['/preparation/psychometric', 'פסיכומטרי'], ['/preparation/amiranet', 'אמירנט'], ['/preparation/bagrut', 'שיפור והשלמת בגרויות']] },
-  { name: 'ציוד', path: '/equipment', items: [['/equipment/computers-tablets', 'מחשבים וטאבלטים'], ['/equipment/computer-accessories', 'אביזרי מחשב'], ['/equipment/calculators', 'מחשבונים וציוד מקצועי'], ['/equipment/stationery', 'מחברות וכלי כתיבה'], ['/equipment/bags', 'תיקים וארגון'], ['/equipment/headphones-charging', 'אוזניות וטעינה']] },
   { name: 'הכשרות וקורסים מקצועיים', path: '/courses', items: [['/courses/languages', 'שפות'], ['/money/savings', 'השקעות והפניות לקופות']] },
   { name: 'מלגות', path: '/scholarships', items: [['/scholarships/finder', 'מאתר המלגות'], ['/scholarships/finder?focus=perach', 'פר״ח'], ['/scholarships/finder?focus=impact', 'אימפקט']] },
-  { name: 'כלים', path: '/tools', items: [['/tools/admissions', 'מחשבון דרישות לתואר'], ['/tools', 'כלים נוספים']] },
-  { name: 'הטבות', path: '/benefits', items: [['/benefits/all', 'כל ההטבות'], ['/partners', 'השותפים שלנו']] }
+  { name: 'כלים', path: '/tools', items: [['/tools/admissions', 'מחשבון דרישות לתואר'], ['/tools', 'כלים נוספים']] }
  ],
  menuFooter: ['/tools/checklist', 'צ׳קליסט לקראת הלימודים'],
 
@@ -80,6 +77,7 @@ window.SITE_DATA = {
  // כל התמונות נלקחו מהאתר הראשי (lamishtahrer.co.il/wp-content/uploads) ונשמרו ב־assets/.
  // לפני עלייה לאוויר: לוודא שרישיון התמונה מכסה גם את אתר הלימודים, או להחליף בצילום מקורי.
  photos: {
+  'hero-graduate.webp': { alt: 'סטודנט עם תיק גב זורק כובע סיום לימודים באוויר', source: 'נוצר ב־AI עבור למשתחרר, 2026-12-23 (רפרנס: hero-beret.png)' },
   'hero-beret.png': { alt: 'בחור צעיר זורק כומתה צבאית באוויר', source: '2026/04 (עמוד הבית של האתר הראשי)' },
   'photo-library.png': { alt: 'סטודנט מעיין בספר בין מדפי ספרייה', source: '2024/11/New-Student.png' },
   'photo-campus.png': { alt: 'מבואה של קמפוס עם סטודנטים על המדרגות', source: '2024/11/Before-Acadamy.png' },
@@ -128,10 +126,10 @@ window.SITE_DATA = {
   { id: 'scholarships', label: 'מלגות', station: 'money' }
  ],
  partners: [
-  { id: 'geva', name: 'יואל גבע', group: 'prep', about: 'הכנה לפסיכומטרי, לאמירנט, לבגרויות ול־GMAT, לפי האתר הרשמי.', url: 'https://www.geva.co.il/', offer: '', related: ['/tools/admissions', '/preparation/psychometric'] },
-  { id: 'kidum', name: 'קידום', group: 'prep', about: 'קורסי פסיכומטרי, השלמת בגרויות ואמירנט, לפי האתר הרשמי.', url: 'https://kidum.com/', offer: '', related: ['/tools/admissions', '/preparation/bagrut'] },
-  { id: 'altshuler', name: 'אלטשולר שחם', group: 'savings', about: 'בית השקעות. בין המוצרים שלו קופת גמל להשקעה, לפי האתר הרשמי.', url: 'https://www.as-invest.co.il/', offer: '', related: ['/money/savings', '/money/coverage'] },
-  { id: 'meitav', name: 'מיטב', group: 'savings', about: 'בית השקעות. בין המוצרים שלו קופת גמל להשקעה, לפי האתר הרשמי.', url: 'https://www.meitav.co.il/provident_pension/provident_invest', offer: '', related: ['/money/savings', '/money/coverage'] },
+  { id: 'geva', name: 'יואל גבע', group: 'prep', about: 'הכנה לפסיכומטרי, לאמירנט, לבגרויות ול־GMAT, לפי האתר הרשמי.', url: 'https://www.geva.co.il/', points: ['הכנה למבחן הפסיכומטרי', 'הכנה לאמירנט', 'הכנה לבגרויות', 'הכנה ל־GMAT'], offer: '', related: ['/tools/admissions', '/preparation/psychometric'] },
+  { id: 'kidum', name: 'קידום', group: 'prep', about: 'קורסי פסיכומטרי, השלמת בגרויות ואמירנט, לפי האתר הרשמי.', url: 'https://kidum.com/', points: ['קורסי הכנה לפסיכומטרי', 'השלמת בגרויות', 'הכנה לאמירנט'], offer: '', related: ['/tools/admissions', '/preparation/bagrut'] },
+  { id: 'altshuler', name: 'אלטשולר שחם', group: 'savings', about: 'בית השקעות. בין המוצרים שלו קופת גמל להשקעה, לפי האתר הרשמי.', url: 'https://www.as-invest.co.il/', points: ['בית השקעות', 'קופת גמל להשקעה'], offer: '', related: ['/money/savings', '/money/coverage'] },
+  { id: 'meitav', name: 'מיטב', group: 'savings', about: 'בית השקעות. בין המוצרים שלו קופת גמל להשקעה, לפי האתר הרשמי.', url: 'https://www.meitav.co.il/provident_pension/provident_invest', points: ['בית השקעות', 'קופת גמל להשקעה'], offer: '', related: ['/money/savings', '/money/coverage'] },
   { id: 'english', name: 'בית ספר לאנגלית', group: 'languages', slot: true, about: 'מקום שמור לשותף ללימוד אנגלית ולהכנה לאמירנט.', url: '', offer: '', related: ['/prep/languages', '/tools/admissions'] },
   { id: 'spanish', name: 'בית ספר לספרדית', group: 'languages', slot: true, about: 'מקום שמור לשותף ללימוד ספרדית, למשל לפני הטיול הגדול או לעבודה.', url: '', offer: '', related: ['/prep/languages'] },
   { id: 'scholarship-partner', name: 'קרן או גוף מעניק מלגה', group: 'scholarships', slot: true, about: 'מקום שמור לגוף שמעניק מלגה ייעודית למשתחררים דרך למשתחרר.', url: '', offer: '', related: ['/scholarships/finder'] }

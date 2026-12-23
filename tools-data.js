@@ -1,5 +1,5 @@
 /*
- * תוכן שלושת הכלים: כיווני לימוד, מיפוי תשובות, מלגות וציוד.
+ * תוכן הכלים: כיווני לימוד, מיפוי תשובות ומלגות.
  * הצוות יכול לערוך את הקובץ הזה בלי לגעת בקוד התצוגה (tools.js).
  * כללים: קישורים אמיתיים בלבד. מידע שלא פורסם נשאר ריק ("" מוצג כ״לא פורסם״).
  * תאריכים בפורמט YYYY-MM-DD.
@@ -58,7 +58,7 @@ window.STUDY_TOOLS_DATA = {
    tracks: { course: 'קורס מקצועי לפיתוח הדרכה ולומדות', degree: 'תואר ראשון בחינוך, בהתמחות טכנולוגיות למידה' },
    interests: ['create_content', 'teach', 'help'], workday: ['creative', 'people', 'computer'], tasks: ['instruct', 'media'],
    links: { create_content: 'כאן יוצרים סרטונים ותוכן שהמטרה שלהם ללמד.', teach: 'כל העבודה היא לתכנן איך אחרים ילמדו הכי טוב.', help: 'התוצר עוזר לאנשים להצליח בעבודה או בלימודים.' },
-   hook: 'להסביר דברים מסובכים בצורה פשוטה ויצירתית', equipment: 'instructional-design'
+   hook: 'להסביר דברים מסובכים בצורה פשוטה ויצירתית'
   },
   {
    id: 'software', name: 'מדעי המחשב ופיתוח תוכנה',
@@ -68,7 +68,7 @@ window.STUDY_TOOLS_DATA = {
    tracks: { degree: 'תואר ראשון במדעי המחשב או בהנדסת תוכנה', course: 'לימודי הנדסאי תוכנה או קורס פיתוח מקצועי' },
    interests: ['solve', 'tech', 'numbers'], workday: ['computer'], tasks: ['computers', 'intel'],
    links: { solve: 'פיתוח תוכנה הוא בעיקר פתרון בעיות, צעד אחר צעד.', tech: 'לומדים איך מערכות ואפליקציות עובדות מבפנים.', numbers: 'חשיבה לוגית ומתמטית היא חלק מהיום־יום בתחום.' },
-   admissionsDegree: 'מדעי המחשב', hook: 'לשבת על בעיה מול המחשב עד שהיא נפתרת', equipment: 'software'
+   admissionsDegree: 'מדעי המחשב', hook: 'לשבת על בעיה מול המחשב עד שהיא נפתרת'
   },
   {
    id: 'nursing', name: 'סיעוד',
@@ -78,7 +78,7 @@ window.STUDY_TOOLS_DATA = {
    tracks: { degree: 'תואר ראשון בסיעוד' },
    interests: ['health', 'help'], workday: ['people', 'field'], tasks: ['medic', 'welfare'],
    links: { health: 'לומדים לעומק איך הגוף עובד ואיך מטפלים בו.', help: 'העבודה היא עזרה ישירה לאנשים ברגעים קשים.' },
-   admissionsDegree: 'סיעוד', hook: 'לטפל באנשים ולהיות שם בשבילם', equipment: 'nursing'
+   admissionsDegree: 'סיעוד', hook: 'לטפל באנשים ולהיות שם בשבילם'
   },
   {
    id: 'industrial-engineering', name: 'הנדסת תעשייה וניהול',
@@ -88,7 +88,7 @@ window.STUDY_TOOLS_DATA = {
    tracks: { degree: 'תואר ראשון בהנדסת תעשייה וניהול', course: 'לימודי הנדסאי תעשייה וניהול' },
    interests: ['organize', 'solve', 'numbers'], workday: ['computer', 'people'], tasks: ['ops', 'command'],
    links: { organize: 'זה תחום שכולו ארגון של אנשים, זמנים ומשאבים.', solve: 'מחפשים את הבעיה בתהליך ומתכננים פתרון.', numbers: 'משתמשים בנתונים כדי להחליט מה לשפר.' },
-   admissionsDegree: 'הנדסת תעשייה וניהול', hook: 'לראות את התמונה הגדולה ולשפר איך דברים עובדים', equipment: ''
+   admissionsDegree: 'הנדסת תעשייה וניהול', hook: 'לראות את התמונה הגדולה ולשפר איך דברים עובדים'
   },
   {
    id: 'visual-communication', name: 'תקשורת חזותית ועיצוב',
@@ -98,7 +98,7 @@ window.STUDY_TOOLS_DATA = {
    tracks: { degree: 'תואר ראשון בתקשורת חזותית', course: 'קורס מקצועי בעיצוב גרפי או בעריכת וידאו' },
    interests: ['design', 'create_content'], workday: ['creative', 'computer'], tasks: ['media'],
    links: { design: 'העבודה היא לתרגם רעיון לשפה חזותית.', create_content: 'יוצרים תוכן, סרטונים ואנימציות שאנשים רואים.' },
-   hook: 'ליצור משהו שנראה טוב ומעביר מסר', equipment: 'visual-communication'
+   hook: 'ליצור משהו שנראה טוב ומעביר מסר'
   },
   {
    id: 'social-work', name: 'עבודה סוציאלית',
@@ -108,7 +108,7 @@ window.STUDY_TOOLS_DATA = {
    tracks: { degree: 'תואר ראשון בעבודה סוציאלית' },
    interests: ['help'], workday: ['people', 'field'], tasks: ['welfare', 'command'],
    links: { help: 'כל העבודה היא ליווי של אנשים ומשפחות.' },
-   admissionsDegree: 'עבודה סוציאלית', hook: 'להקשיב, ללוות ולעזור לאנשים לעבור תקופה קשה', equipment: ''
+   admissionsDegree: 'עבודה סוציאלית', hook: 'להקשיב, ללוות ולעזור לאנשים לעבור תקופה קשה'
   },
   {
    id: 'electrical', name: 'חשמל ואלקטרוניקה',
@@ -118,7 +118,7 @@ window.STUDY_TOOLS_DATA = {
    tracks: { course: 'הכשרה לחשמלאי מוסמך או לימודי הנדסאי חשמל', degree: 'תואר ראשון בהנדסת חשמל ואלקטרוניקה' },
    interests: ['build', 'tech', 'solve'], workday: ['field'], tasks: ['tech_maint'],
    links: { build: 'עובדים עם הידיים ורואים תוצאה בסוף היום.', tech: 'מבינים לעומק איך מערכות חשמל עובדות.', solve: 'הרבה מהעבודה היא אבחון תקלות.' },
-   admissionsDegree: 'הנדסת חשמל ואלקטרוניקה', hook: 'לעבוד בשטח ולתקן דברים בידיים', equipment: 'electrical'
+   admissionsDegree: 'הנדסת חשמל ואלקטרוניקה', hook: 'לעבוד בשטח ולתקן דברים בידיים'
   },
   {
    id: 'data', name: 'ניתוח נתונים',
@@ -128,7 +128,7 @@ window.STUDY_TOOLS_DATA = {
    tracks: { course: 'קורס מקצועי בניתוח נתונים', degree: 'תואר ראשון בסטטיסטיקה ומדעי הנתונים' },
    interests: ['numbers', 'solve', 'tech'], workday: ['computer'], tasks: ['intel', 'computers', 'ops'],
    links: { numbers: 'העבודה היא למצוא סיפור בתוך מספרים.', solve: 'כל ניתוח מתחיל בשאלה שצריך לפתור.', tech: 'עובדים עם כלים דיגיטליים לעיבוד מידע.' },
-   hook: 'למצוא תשובות בתוך הרבה מידע ומספרים', equipment: 'data'
+   hook: 'למצוא תשובות בתוך הרבה מידע ומספרים'
   }
  ],
 
@@ -251,75 +251,4 @@ window.STUDY_TOOLS_DATA = {
    sourceUrl: 'https://www.biu.ac.il/scholarship/10669', sourceKind: 'secondary', checked: '2026-11-22'
   }
  ],
-
- // ---------- כלי 3: ציוד ----------
- equipmentGroups: [
-  { id: 'start', label: 'צריך להתחלה' },
-  { id: 'wait', label: 'לחכות להנחיות החוג' },
-  { id: 'pref', label: 'לפי העדפה' }
- ],
- // קישורים פעילים בלבד. אלה קישורי שותפים מקטלוג הציוד של אתר הטיול (נבדק בסטייג׳ינג).
- benefits: {
-  powerbank: { label: 'לרכישה דרך אמזון', url: 'https://www.amazon.com/dp/B0CXDXP8VR?tag=lamishtahrer-20', note: 'קישור שותפים. המחיר והמשלוח נקבעים באמזון.' },
-  cables: { label: 'לרכישה דרך אמזון', url: 'https://www.amazon.com/dp/B0924H4XB9?tag=lamishtahrer-20', note: 'קישור שותפים. המחיר והמשלוח נקבעים באמזון.' }
- },
- // רשימת הבסיס מוצגת לכל תחום. רשימת תחום מוסיפה פריטים או מחליפה פריט באותו id.
- // requirement: { text, url } רק כשיש מקור רשמי של מוסד.
- equipmentBase: [
-  { id: 'laptop', name: 'מחשב נייד', group: 'start', expensive: true,
-    why: 'צריך מהשבוע הראשון: מערכות המוסד, מטלות, שיעורים מקוונים וכתיבת עבודות.',
-    check: 'לפני שמחליפים: בדקו שהמחשב מחזיק סוללה כמה שעות, שיש בו מקום פנוי, שמערכת ההפעלה מקבלת עדכונים ושמערכות המוסד ותוכנת השיעורים המקוונים עובדות בו.' },
-  { id: 'headphones', name: 'אוזניות', group: 'start', why: 'לשיעורים מוקלטים, לשיעורים בזום וללמידה בספרייה. כבר מהשבוע הראשון.' },
-  { id: 'bag', name: 'תיק גב שמגן על המחשב', group: 'start', why: 'כדי לסחוב מחשב בבטחה כל יום. כדאי שיהיה לפני היום הראשון.' },
-  { id: 'notes', name: 'מחברת או אפליקציית סיכומים', group: 'start', why: 'לסיכומים מהשיעור הראשון. אין צורך בכמה מחברות: מחליטים על שיטה אחרי שבוע.' },
-  { id: 'books', name: 'ספרים וחוברות קורס', group: 'wait', why: 'רשימת הקריאה מופיעה בסילבוס. חלק מהחומר זמין בספרייה או באתר הקורס, אז מחכים לשבוע הראשון.' },
-  { id: 'calculator', name: 'מחשבון מדעי', group: 'wait', why: 'רק אם קורס דורש. לפעמים מותר בבחינה רק דגם מסוים, אז קונים אחרי שהמרצה מפרסם הנחיות.' },
-  { id: 'software', name: 'תוכנות בתשלום', group: 'wait', why: 'מוסדות רבים נותנים רישיונות לסטודנטים. לפני שקונים, בודקים מה המוסד מספק.' },
-  { id: 'powerbank', name: 'מטען נייד', group: 'pref', benefit: 'powerbank', why: 'עוזר ביום ארוך בקמפוס כשאין שקע ליד המושב. אפשר לקנות כשמרגישים שחסר.' },
-  { id: 'cables', name: 'מארגן כבלים', group: 'pref', benefit: 'cables', why: 'שומר על המטען, הכבלים והאוזניות במקום אחד בתיק.' },
-  { id: 'tablet', name: 'טאבלט ועט לסיכומים', group: 'pref', expensive: true,
-    why: 'נוח למי שאוהב לסכם בכתב יד ולסמן על מצגות. לא חובה.',
-    check: 'אם כבר יש לך טאבלט, בדקו שהוא תומך בעט ובאפליקציית הסיכומים שתרצו לפני שקונים חדש.' },
-  { id: 'mouse', name: 'עכבר ומעמד למחשב', group: 'pref', why: 'נוח בישיבות ארוכות מול המחשב. אפשר להוסיף אחרי כמה שבועות.' }
- ],
- equipmentLists: {
-  software: { items: [
-   { id: 'laptop', name: 'מחשב נייד', group: 'start', expensive: true,
-     why: 'בתכנות עובדים על המחשב מהיום הראשון: מריצים קוד, סביבות פיתוח ומטלות.',
-     check: 'לפני שמחליפים: בדקו שיש מספיק זיכרון ומקום פנוי לסביבת הפיתוח של הקורס. אם המוסד מפרסם מפרט מומלץ, השוו אליו.' },
-   { id: 'monitor', name: 'מסך נוסף', group: 'pref', expensive: true, why: 'נוח לעבודה עם קוד ותיעוד במקביל. אפשר לחכות ולראות אם חסר.',
-     check: 'מסך קיים עם חיבור מתאים למחשב בדרך כלל מספיק.' }
-  ] },
-  nursing: { items: [
-   { id: 'laptop', name: 'מחשב נייד', group: 'start', expensive: true,
-     why: 'נדרש למערכות המוסד, למטלות ולחומרי הקורס.',
-     check: 'לסיעוד מספיק מחשב בסיסי שמריץ את מערכות המוסד. בדקו סוללה ומקום פנוי לפני שמחליפים.' },
-   { id: 'uniform', name: 'מדים ונעליים להתנסות מעשית', group: 'wait', why: 'ההתנסות בבתי חולים מתחילה בהמשך, והמוסד מפרסם הנחיות מדויקות. לא קונים לפני כן.' },
-   { id: 'stethoscope', name: 'סטטוסקופ ושעון עם מחוג שניות', group: 'wait', why: 'נדרשים בהתנסויות. מחכים להנחיות החוג לגבי סוג ודגם.' }
-  ] },
-  'visual-communication': { items: [
-   { id: 'laptop', name: 'מחשב נייד', group: 'start', expensive: true,
-     why: 'תוכנות עיצוב ועריכה דורשות מחשב חזק יחסית, כבר מהסמסטר הראשון.',
-     check: 'לפני שמחליפים: בדקו שהמחשב מריץ את תוכנות העיצוב של החוג בלי להיתקע ושהמסך באיכות סבירה. אם החוג מפרסם מפרט מומלץ, השוו אליו.' },
-   { id: 'art-supplies', name: 'חומרי שרטוט ויצירה', group: 'wait', why: 'כל קורס מפרסם רשימה משלו. קונים לפי הרשימה, לא מראש.' },
-   { id: 'drawing-tablet', name: 'טאבלט ציור', group: 'pref', expensive: true, why: 'מקל על איור ועבודה דיגיטלית. רבים מתחילים בלעדיו.',
-     check: 'אם יש לך כבר טאבלט עם עט, נסו אותו בתוכנות הקורס לפני שקונים חדש.' },
-   { id: 'backup-drive', name: 'כונן גיבוי', group: 'pref', why: 'קבצי עיצוב ווידאו כבדים. גיבוי חוסך אובדן של עבודות.' }
-  ] },
-  'instructional-design': { items: [
-   { id: 'software', name: 'תוכנות לפיתוח לומדות', group: 'wait', why: 'יש קורסים שמספקים רישיון לתקופת הלימודים. בודקים לפני שקונים.' },
-   { id: 'mic', name: 'מיקרופון USB', group: 'pref', why: 'משפר את הקול בסרטוני הדרכה. אפשר להתחיל עם האוזניות.' }
-  ] },
-  electrical: { items: [
-   { id: 'tools', name: 'כלי עבודה בסיסיים', group: 'wait', why: 'רוב ההכשרות מפרטות ערכה, ולפעמים המוסד מספק אותה לשיעורים המעשיים.' },
-   { id: 'safety-shoes', name: 'נעלי בטיחות', group: 'wait', why: 'נדרשות בדרך כלל בסדנאות. מחכים להנחיות כדי לדעת איזה תקן נדרש.' }
-  ] },
-  data: { items: [
-   { id: 'laptop', name: 'מחשב נייד', group: 'start', expensive: true,
-     why: 'כל העבודה בקורס נעשית על המחשב, מהשיעור הראשון.',
-     check: 'לפני שמחליפים: בדקו שהמחשב מריץ את Excel ואת כלי הניתוח של הקורס ושיש בו מספיק זיכרון לקבצים גדולים.' },
-   { id: 'monitor', name: 'מסך נוסף', group: 'pref', expensive: true, why: 'נוח לעבודה עם טבלאות גדולות ודוחות. לא חובה.',
-     check: 'מסך קיים עם חיבור מתאים למחשב בדרך כלל מספיק.' }
-  ] }
- }
 };

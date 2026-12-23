@@ -1,7 +1,7 @@
-/* Study tools. Builds on style.css tokens; adds the brand orange (#FF9100, lamishtahrer.co.il main CTA) for the primary action. */
-:root{--orange:#ff9100;--guide:#f2f5ee;--guide-line:#d9e2d2;--ok:#2f6b3a;--warn:#7a5a00;--bad:#9a2727}
-.btn.primary{background:var(--orange);border:2px solid #111;color:#111}
-.btn.primary:hover{background:#ffa22e}
+/* Study tools. Builds on style.css tokens; adds the brand orange (#1E6FD9, lamishtahrer.co.il main CTA) for the primary action. */
+:root{--orange:#1E6FD9;--guide:#f2f5ee;--guide-line:#d9e2d2;--ok:#2f6b3a;--warn:#7a5a00;--bad:#9a2727}
+.btn.primary{background:var(--orange);border:2px solid #0B2545;color:#0B2545}
+.btn.primary:hover{background:#185BB5}
 .btn.dark:disabled,.btn:disabled{opacity:.45}
 button.plain{background:none;border:0;padding:4px 0;min-height:0;color:inherit;cursor:pointer}
 .muted{color:var(--muted)}
@@ -88,7 +88,7 @@ button.plain{background:none;border:0;padding:4px 0;min-height:0;color:inherit;c
 .lead-result:empty{display:none}
 .error-box,.demo-box,.success-box{padding:12px 14px;border-radius:10px}
 .error-box{background:#fdecec;color:var(--bad);border:1px solid #f0c4c4}
-.demo-box{background:#fff7dc;color:#665125;border:1px solid #eddfad}
+.demo-box{background:#EAF6FE;color:#0B3D73;border:1px solid #A9DBF7}
 .success-box{background:#eef4eb;color:var(--ok);border:1px solid #d5e2cf}
 input[type=tel]{text-align:left}
 
@@ -110,7 +110,7 @@ input[type=tel]{text-align:left}
 .sch-card .btn{justify-self:start}
 .status{justify-self:start;display:inline-flex;gap:6px;align-items:center;border-radius:20px;padding:3px 12px;font-size:14px;font-weight:bold;border:1px solid}
 .status-open{background:#eef4eb;color:var(--ok);border-color:#c9dbc1}
-.status-unpublished,.status-upcoming{background:#fff7dc;color:var(--warn);border-color:#eddfad}
+.status-unpublished,.status-upcoming{background:#EAF6FE;color:var(--warn);border-color:#A9DBF7}
 .status-closed{background:#f3f3f1;color:#555;border-color:#ddd}
 .sch-detail{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:8px}
 .sch-detail h3{font-size:18px;margin:0}
@@ -122,19 +122,7 @@ input[type=tel]{text-align:left}
 .closed-list summary{cursor:pointer;font-weight:bold;min-height:48px;display:flex;align-items:center}
 
 /* Equipment */
-.gear-top{display:flex;gap:24px;align-items:end;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
-.gear-top .field{min-width:280px;flex:1;max-width:420px}
-.gear-progress{display:flex;flex-direction:column;gap:2px;font-size:16px}
-.gear-group{margin-top:24px}
-.gear-group h2{font-size:24px;display:flex;align-items:baseline;gap:12px}
-.gear-group .count{font-size:15px;color:var(--muted);font-weight:400}
-.gear-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.gear-item{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
-.gear-item h3{font-size:19px;margin:0 0 4px}
-.gear-item p{margin:0;font-size:16px}
-.gear-item.owned{background:var(--paper)}
-.gear-item.owned h3:after{content:' · יש לי';font-size:15px;color:var(--ok);font-weight:400}
-.check-before{margin-top:8px!important;padding:10px 12px;border-radius:10px;background:#fff7dc;color:#665125!important}
+.check-before{margin-top:8px!important;padding:10px 12px;border-radius:10px;background:#EAF6FE;color:#0B3D73!important}
 .benefit{margin-top:8px!important}
 .own-toggle{flex:none;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:16px;font-weight:bold;cursor:pointer}
 .own-toggle input{width:20px;height:20px;accent-color:var(--green)}
@@ -171,10 +159,7 @@ input[type=tel]{text-align:left}
  .sch-filters{order:1}
  #sch-results{order:2}
  .filter-toggle{display:inline-flex}
- .gear-item{flex-direction:column;gap:12px}
  .own-toggle{width:100%}
- .gear-top{flex-direction:column;align-items:stretch;gap:16px}
- .gear-top .field{min-width:0;max-width:none;width:100%;flex:none}
 }
 
 /* Admissions */
@@ -201,7 +186,7 @@ input[type=tel]{text-align:left}
 .psy-below{background:#fdecec;color:var(--bad);border-color:#f0c4c4}
 .psy-between,.psy-meetsMin{background:#eef4eb;color:var(--ok);border-color:#c9dbc1}
 .psy-direct{background:#e3efdd;color:var(--ok);border-color:#a9c79c;font-weight:bold}
-.psy-noNumber{background:#fff7dc;color:var(--warn);border-color:#eddfad}
+.psy-noNumber{background:#EAF6FE;color:var(--warn);border-color:#A9DBF7}
 .adm-missing{margin-top:24px}
 @media(max-width:1000px){.adm-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){.adm-form{grid-template-columns:1fr;padding:16px}.adm-form .small,.adm-form .error{grid-column:auto}.adm-grid{grid-template-columns:1fr}.adm-card{padding:16px}.step-actions .btn{width:100%}}
